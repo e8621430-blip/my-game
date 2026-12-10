@@ -6,7 +6,11 @@
     <title>Очистка лёгких</title>
     <style>
         body { text-align: center; font-family: sans-serif; background: #e0f7fa; padding: 10px; }
-        #throat { width: 40px; height: 30px; background: #d0d0d0; margin: 0 auto; border-radius: 10px; }
+        
+        /* Трахея и разветвление */
+        #throat { width: 30px; height: 50px; background: #d0d0d0; margin: 0 auto; border-radius: 10px; }
+        #branches { width: 140px; height: 40px; margin: 0 auto; display: flex; justify-content: space-between; }
+        .branch { width: 30px; height: 40px; background: #d0d0d0; border-radius: 10px; }
         
         /* Контейнер для двух легких */
         #lungs-container { width: 320px; height: 300px; margin: 0 auto; position: relative; display: flex; justify-content: center; gap: 10px; }
@@ -21,6 +25,7 @@
         .smoke { 
             width: 40px; height: 40px; background: #c0c0c0; border-radius: 50%; 
             position: absolute; cursor: pointer; filter: blur(8px); opacity: 0.8;
+            transition: top 2s linear;
         }
     </style>
 </head>
@@ -28,6 +33,7 @@
     <h3>Очисти лёгкие!</h3>
     <div id="score">Очищено: 0</div>
     <div id="throat"></div>
+    <div id="branches"><div class="branch"></div><div class="branch"></div></div>
     <div id="lungs-container">
         <div id="left-lung" class="lung"></div>
         <div id="right-lung" class="lung"></div>
@@ -42,20 +48,22 @@
         function add() {
             const smoke = document.createElement('div');
             smoke.className = 'smoke';
-            // Выбираем случайное легкое
-            const target = Math.random() > 0.5 ? leftLung : rightLung;
             
-            smoke.style.top = '-50px';
+            // Выбираем легкое
+            const isLeft = Math.random() > 0.5;
+            const target = isLeft ? leftLung : rightLung;
+            
+            // Дым появляется "из ветки"
+            smoke.style.top = '-40px';
             smoke.style.left = '50px'; 
+            
             target.appendChild(smoke);
             
-            smoke.style.transition = "top 2s linear";
             setTimeout(() => {
-                smoke.style.top = (50 + Math.random() * 200) + 'px';
+                smoke.style.top = (50 + Math.random() * 150) + 'px';
             }, 50);
 
             smoke.onclick = function(e) {
-                e.stopPropagation();
                 score++;
                 scoreEl.innerText = "Очищено: " + score;
                 this.remove();
@@ -75,4 +83,5 @@
     </script>
 </body>
 </html>
+
     
