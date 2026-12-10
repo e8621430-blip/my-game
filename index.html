@@ -4,23 +4,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Стоп Вейп</title>
+    <title>Очистка лёгких</title>
+    <!-- Мета-теги для иконки на главном экране -->
+    <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/3345/3345753.png">
+    <link rel="manifest" href='data:application/manifest+json,{"name":"Очистка лёгких","short_name":"Очистка","start_url":"index.html","display":"standalone","background_color":"#e0f7fa","icons":[{"src":"https://cdn-icons-png.flaticon.com/512/3345/3345753.png","sizes":"512x512","type":"image/png"}]}'>
     <style>
         body { text-align: center; font-family: sans-serif; background: #e0f7fa; padding: 10px; }
-        /* Контейнер в форме легких */
+        #throat { width: 40px; height: 60px; background: #d0d0d0; margin: 0 auto; border-radius: 10px; }
         #area { 
-            width: 320px; height: 320px; 
-            margin: 20px auto; position: relative; 
-            background: #fff;
-            border: 3px solid #00796b;
-            border-radius: 50% 50% 40% 40% / 40% 40% 50% 50%;
+            width: 280px; height: 220px; margin: 0 auto; position: relative; 
+            background: #fff; border: 4px solid #555;
+            border-bottom-left-radius: 80px; border-bottom-right-radius: 80px;
         }
-        .cloud { width: 50px; height: 50px; background: #b2dfdb; border-radius: 50%; position: absolute; cursor: pointer; box-shadow: 0 2px 4px rgba(0,0,0,0.2); }
+        /* Дым вместо шариков */
+        .smoke { 
+            width: 50px; height: 50px; background: #c0c0c0; border-radius: 50%; 
+            position: absolute; cursor: pointer; filter: blur(8px); opacity: 0.7;
+        }
     </style>
 </head>
 <body>
-    <h3>Очисти «лёгкие» от пара!</h3>
-    <div id="score">Убрано: 0</div>
+    <h3>Очисти лёгкие!</h3>
+    <div id="score">Очищено: 0</div>
+    <div id="throat"></div>
     <div id="area"></div>
 
     <script>
@@ -29,29 +35,35 @@
         const scoreEl = document.getElementById('score');
 
         function add() {
-            const cloud = document.createElement('div');
-            cloud.className = 'cloud';
-            // Случайные координаты внутри области легких
-            cloud.style.top = (50 + Math.random() * 200) + 'px';
-            cloud.style.left = (50 + Math.random() * 200) + 'px';
+            const smoke = document.createElement('div');
+            smoke.className = 'smoke';
+            smoke.style.top = '-20px';
+            smoke.style.left = '115px'; 
+            area.appendChild(smoke);
             
-            cloud.onclick = function() {
+            smoke.style.transition = "top 2s linear, left 1s linear";
+            setTimeout(() => {
+                smoke.style.top = (20 + Math.random() * 150) + 'px';
+                smoke.style.left = (20 + Math.random() * 210) + 'px';
+            }, 50);
+
+            smoke.onclick = function() {
                 score++;
-                scoreEl.innerText = "Убрано: " + score;
+                scoreEl.innerText = "Очищено: " + score;
                 this.remove();
             };
-            area.appendChild(cloud);
             
             setTimeout(function() {
-                if (cloud.parentElement) {
-                    alert("Лёгкие загрязнены! Проигрыш. Ваш счёт: " + score);
+                if (smoke.parentElement) {
+                    alert("Лёгкие загрязнены! Проигрыш. Счёт: " + score);
                     score = 0;
                     area.innerHTML = '';
-                    scoreEl.innerText = "Убрано: 0";
+                    scoreEl.innerText = "Очищено: 0";
                 }
             }, 2000);
         }
         setInterval(add, 1000);
     </script>
-</body
+</body>
+</html>
     
