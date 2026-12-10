@@ -5,11 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Очистка лёгких</title>
     <style>
-        body { text-align: center; font-family: sans-serif; background: #e0f7fa; padding: 10px; }
-        #throat { width: 30px; height: 50px; background: #d0d0d0; margin: 0 auto; border-radius: 10px; }
-        #branches { width: 140px; height: 40px; margin: 0 auto; display: flex; justify-content: space-between; }
-        .branch { width: 30px; height: 40px; background: #d0d0d0; border-radius: 10px; }
-        #lungs-container { width: 320px; height: 300px; margin: 0 auto; position: relative; display: flex; justify-content: center; gap: 10px; }
+        body { text-align: center; font-family: sans-serif; background: #e0f7fa; margin: 0; padding: 20px; overflow: hidden; }
+        
+        /* Контейнер для двух легких - теперь в самом верху */
+        #lungs-container { width: 320px; height: 350px; margin: 20px auto; position: relative; display: flex; justify-content: center; gap: 10px; }
+        
         .lung { 
             width: 140px; height: 280px; 
             background: #fff; border: 4px solid #555;
@@ -21,29 +21,22 @@
     </style>
 </head>
 <body>
-    <h3>Очисти лёгкие!</h3>
-    <div id="score">Очищено: 0</div>
-    <div id="throat"></div>
-    <div id="branches"><div class="branch"></div><div class="branch"></div></div>
+    <!-- Убрали все заголовки и горло, оставили только игру -->
     <div id="lungs-container">
         <div id="left-lung" class="lung"></div>
         <div id="right-lung" class="lung"></div>
     </div>
 
     <script>
-        let score = 0;
-        let pollution = 0; // Уровень загрязнения (от 0 до 100)
+        let pollution = 0;
         const lungs = [document.getElementById('left-lung'), document.getElementById('right-lung')];
-        const scoreEl = document.getElementById('score');
 
         function updateColor() {
             const color = `rgb(${255 - pollution * 2.5}, ${255 - pollution * 2.5}, ${255 - pollution * 2.5})`;
             lungs.forEach(l => l.style.backgroundColor = color);
             if (pollution >= 100) {
-                alert("Лёгкие полностью поражены! Игра окончена.");
+                alert("Лёгкие полностью поражены!");
                 pollution = 0;
-                score = 0;
-                scoreEl.innerText = "Очищено: 0";
                 updateColor();
             }
         }
@@ -53,21 +46,19 @@
             smoke.className = 'smoke';
             const target = lungs[Math.floor(Math.random() * 2)];
             
-            smoke.style.top = '-40px';
+            smoke.style.top = '-50px';
             smoke.style.left = '50px'; 
             target.appendChild(smoke);
             
-            setTimeout(() => { smoke.style.top = (50 + Math.random() * 150) + 'px'; }, 50);
+            setTimeout(() => { smoke.style.top = (50 + Math.random() * 200) + 'px'; }, 50);
 
             smoke.onclick = function(e) {
-                score++;
-                scoreEl.innerText = "Очищено: " + score;
                 this.remove();
             };
             
             setTimeout(function() {
                 if (smoke.parentElement) {
-                    pollution += 10; // Загрязнение растет
+                    pollution += 10;
                     updateColor();
                     smoke.remove();
                 }
