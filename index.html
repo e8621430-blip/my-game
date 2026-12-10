@@ -3,16 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Игра: Стоп Вейп</title>
+    <title>Стоп Вейп</title>
     <style>
-        body { text-align: center; font-family: sans-serif; background: #f0f0f0; padding: 20px; }
-        #area { width: 300px; height: 300px; border: 4px solid red; background: white; margin: 20px auto; position: relative; }
-        .target { width: 50px; height: 50px; background: red; border-radius: 50%; position: absolute; cursor: pointer; }
+        body { text-align: center; font-family: sans-serif; background: #e0f7fa; padding: 20px; }
+        #area { width: 320px; height: 320px; border: 4px solid #00796b; background: white; margin: 20px auto; position: relative; border-radius: 20px; }
+        /* Делаем из кружков облака */
+        .cloud { width: 60px; height: 60px; background: #b2dfdb; border-radius: 50% 50% 50% 50%; position: absolute; cursor: pointer; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
     </style>
 </head>
 <body>
     <h3>Очисти лёгкие!</h3>
-    <div id="score">Счёт: 0</div>
+    <div id="score">Убрано: 0</div>
     <div id="area"></div>
 
     <script>
@@ -21,22 +22,22 @@
         const scoreEl = document.getElementById('score');
 
         function add() {
-            const target = document.createElement('div');
-            target.className = 'target';
-            target.style.top = Math.random() * 250 + 'px';
-            target.style.left = Math.random() * 250 + 'px';
-            target.onclick = function() {
+            const cloud = document.createElement('div');
+            cloud.className = 'cloud';
+            cloud.style.top = Math.random() * 260 + 'px';
+            cloud.style.left = Math.random() * 260 + 'px';
+            cloud.onclick = function() {
                 score++;
-                scoreEl.innerText = "Счёт: " + score;
+                scoreEl.innerText = "Убрано: " + score;
                 this.remove();
             };
-            area.appendChild(target);
+            area.appendChild(cloud);
             setTimeout(function() {
-                if (target.parentElement) {
-                    alert("Игра окончена! Счёт: " + score);
+                if (cloud.parentElement) {
+                    alert("Проигрыш! Счёт: " + score);
                     score = 0;
                     area.innerHTML = '';
-                    scoreEl.innerText = "Счёт: 0";
+                    scoreEl.innerText = "Убрано: 0";
                 }
             }, 2000);
         }
@@ -44,3 +45,4 @@
     </script>
 </body>
 </html>
+
