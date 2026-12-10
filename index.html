@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -5,14 +6,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Стоп Вейп</title>
     <style>
-        body { text-align: center; font-family: sans-serif; background: #e0f7fa; padding: 20px; }
-        #area { width: 320px; height: 320px; border: 4px solid #00796b; background: white; margin: 20px auto; position: relative; border-radius: 20px; }
-        /* Делаем из кружков облака */
-        .cloud { width: 60px; height: 60px; background: #b2dfdb; border-radius: 50% 50% 50% 50%; position: absolute; cursor: pointer; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        body { text-align: center; font-family: sans-serif; background: #e0f7fa; padding: 10px; }
+        /* Контейнер в форме легких */
+        #area { 
+            width: 320px; height: 320px; 
+            margin: 20px auto; position: relative; 
+            background: #fff;
+            border: 3px solid #00796b;
+            border-radius: 50% 50% 40% 40% / 40% 40% 50% 50%;
+        }
+        .cloud { width: 50px; height: 50px; background: #b2dfdb; border-radius: 50%; position: absolute; cursor: pointer; box-shadow: 0 2px 4px rgba(0,0,0,0.2); }
     </style>
 </head>
 <body>
-    <h3>Очисти лёгкие!</h3>
+    <h3>Очисти «лёгкие» от пара!</h3>
     <div id="score">Убрано: 0</div>
     <div id="area"></div>
 
@@ -24,17 +31,20 @@
         function add() {
             const cloud = document.createElement('div');
             cloud.className = 'cloud';
-            cloud.style.top = Math.random() * 260 + 'px';
-            cloud.style.left = Math.random() * 260 + 'px';
+            // Случайные координаты внутри области легких
+            cloud.style.top = (50 + Math.random() * 200) + 'px';
+            cloud.style.left = (50 + Math.random() * 200) + 'px';
+            
             cloud.onclick = function() {
                 score++;
                 scoreEl.innerText = "Убрано: " + score;
                 this.remove();
             };
             area.appendChild(cloud);
+            
             setTimeout(function() {
                 if (cloud.parentElement) {
-                    alert("Проигрыш! Счёт: " + score);
+                    alert("Лёгкие загрязнены! Проигрыш. Ваш счёт: " + score);
                     score = 0;
                     area.innerHTML = '';
                     scoreEl.innerText = "Убрано: 0";
@@ -45,4 +55,3 @@
     </script>
 </body>
 </html>
-
